@@ -67,7 +67,7 @@ log = logging.getLogger(__name__)   # create the logger we'll call as log.info(.
 
 
 # ===========================================================================
-# EXTRACT: get the data out of the API (the "E" in ETL)
+# EXTRACT: get the data out of the API 
 # ===========================================================================
 def build_session() -> requests.Session:
     # "def" defines a function. "-> requests.Session" is a type hint: a note
@@ -144,7 +144,7 @@ def save_raw(rows: list[dict]) -> Path:
 
 
 # ===========================================================================
-# TRANSFORM: clean and reshape the data (the "T" in ETL)
+# TRANSFORM: clean and reshape the data 
 # ===========================================================================
 def clean(rows: list[dict], state: str | None) -> pd.DataFrame:
     # "str | None" means state can be text like "CA", or None (meaning keep all states)
@@ -189,7 +189,7 @@ def clean(rows: list[dict], state: str | None) -> pd.DataFrame:
 
 
 # ===========================================================================
-# LOAD: save the result (the "L" in ETL; later this will load into DuckDB/Snowflake)
+# LOAD: save the result 
 # ===========================================================================
 def save_clean(df: pd.DataFrame) -> Path:
     CLEAN_DIR.mkdir(parents=True, exist_ok=True)
