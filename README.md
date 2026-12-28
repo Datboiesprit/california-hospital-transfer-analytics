@@ -80,6 +80,8 @@ Every step can be rerun safely: the database is rebuilt from scratch on each loa
 
 ## Key Findings
 
+These patterns were seeded into the synthetic data by generate_synthetic.py; the analysis confirms the SQL recovers them.
+
 **1. Overnight requests wait about 40% longer for dispatch.**
 Transfers requested overnight had a median dispatch wait of 42 minutes,
 compared with 30 minutes during the day. If this pattern held in real data,
@@ -88,9 +90,9 @@ overnight staffing for transfer coordination would be worth a closer look.
 **2. Most neonatal transfers go to children's hospitals, and acuity
 doesn't explain the rest.**
 79% of neonatal transfers were sent to children's hospitals. Patients sent
-elsewhere had nearly the same average acuity (2.47 vs. 2.34), which suggests
-something other than how sick the patient was, such as distance or bed
-availability, drove those destination choices.
+elsewhere had nearly the same average acuity (2.47 vs. 2.34), because the 
+generator routes about 20% of neonatal cases to general hubs at random, 
+independent of acuity.
 
 **3. Rotor air transport is about 3x faster than critical care ground.**
 Helicopter transfers covered an average of 76 miles in 45 minutes, while
